@@ -276,12 +276,12 @@ const REC_LEVEL={GC:1,MW:2,RB:3,PR:7,PH:7,PE:9,PG:10,K:5,CH:5,OR:5,SP:7,AL:10}; 
 const tierBonus=t=>TIERB[Math.max(1,Math.min(10,t|0||1))-1];
 // reach is in 5 ft squares; hit = weapon hit bonus; shot = Lethal +1 within 15 ft (the shotgun rule, simplified)
 const WEAPONS={
- 'Kogetsu':{st:'STR',hit:1,leth:2,reach:1,get block(){return CFG.KOG_BLOCK}},'Scorpion':{st:'DEX',hit:2,leth:1,reach:1},'Raygust':{st:'STR',hit:0,leth:1,reach:1,get block(){return CFG.RAY_BLOCK}},
- 'Handgun':{st:'DEX',hit:2,leth:1,reach:12},'Assault Rifle':{st:'DEX',hit:1,leth:1,reach:24},'Shotgun':{st:'DEX',hit:0,leth:1,reach:6,shot:1},
+ 'Kogetsu':{st:'STR',hit:1,leth:2,reach:1,hands:1,get block(){return CFG.KOG_BLOCK}},'Scorpion':{st:'DEX',hit:2,leth:1,reach:1,hands:1},'Raygust':{st:'STR',hit:0,leth:1,reach:1,get block(){return CFG.RAY_BLOCK}},
+ 'Handgun':{st:'DEX',hit:2,leth:1,reach:12,hands:1},'Assault Rifle':{st:'DEX',hit:1,leth:1,reach:24},'Shotgun':{st:'DEX',hit:0,leth:1,reach:6,shot:1},
  'Grenade Launcher':{st:'DEX',hit:-1,leth:0,reach:18},'Minigun':{st:'DEX',hit:0,leth:0,reach:24,att:2},
  'Ibis':{st:'DEX',hit:-3,leth:3,reach:60,snipe:1},'Lightning':{st:'DEX',hit:0,leth:0,reach:60,snipe:1,att:2},'Egret':{st:'DEX',hit:-1,leth:2,reach:60,snipe:1},
- 'Asteroid':{st:'DEX',hit:2,leth:1,reach:12},'Meteora':{st:'DEX',hit:-1,leth:0,reach:12},'Hound':{st:'DEX',hit:3,leth:0,reach:12},'Viper':{st:'DEX',hit:0,leth:1,reach:12},
- 'Lead Bullet':{st:'DEX',hit:1,leth:1,reach:18,trap:1},
+ 'Asteroid':{st:'DEX',hit:2,leth:1,reach:12,hands:1},'Meteora':{st:'DEX',hit:-1,leth:0,reach:12,hands:1},'Hound':{st:'DEX',hit:3,leth:0,reach:12,hands:1},'Viper':{st:'DEX',hit:0,leth:1,reach:12,hands:1},
+ 'Lead Bullet':{st:'DEX',hit:1,leth:1,reach:18,trap:1,hands:1},
  'Chelidon':{st:'DEX',hit:0,leth:3,reach:20,cls:'Chelidon'},
  'Lampyris':{st:'DEX',hit:0,leth:2,reach:18,cls:'Lampyris'},'Vorvoros':{st:'DEX',hit:0,leth:1,reach:3,cls:'Vorvoros'},
  'Alektor':{st:'DEX',hit:2,leth:0,reach:16,cls:'Hyrein'},'Organon':{st:'STR',hit:2,leth:3,reach:10,cls:'Viza'},
@@ -612,9 +612,9 @@ function attack(F,a,t,bonus,opt){
       if(broke>0) L(F,'big',`${t.name} gambles ${used>1?used+' arms':'an arm'} on a desperate Block and ${broke>1?'they break':'it breaks'} (Arm Break): the hit still lands.`);
     }
   }
-  if(!t.ba&&t.shield&&!hmm(a,'hard')&&r>=ev+blk&&r<ev+Math.min(CFG.BLOCK_CAP,blk+t.shield)&&t.tr>t.shieldCost+2){ t.tr-=t.shieldCost; blk=Math.min(CFG.BLOCK_CAP,blk+t.shield); L(F,'info',`${t.name} raises the Shield (-${t.shieldCost} Trion).`); }
-  if(a.kind==='ranged'){ const escs=t.team==='A'?F.escA:F.escB; for(const e of escs){ if(e.n>0&&!e.own.dead&&cheb(e.own.pos,t.pos)<=2){ e.n--; blk+=3; L(F,'info',`${t.name} is behind the Escudo barrier (+3 Block).`); break; } } }
-  { const phs=(t.team==='A'?F.phA:F.phB)||[]; for(const e of phs){ if(e.n>0&&!e.own.dead&&cheb(e.own.pos,t.pos)<=2){ e.n--; blk+=2; L(F,'info',`${t.name} is covered by Phalanx Core (+2 Block).`); break; } } }
+  if(!t.ba&&t.shield&&!t.dualWield&&!hmm(a,'hard')&&r>=ev+blk&&r<ev+Math.min(CFG.BLOCK_CAP,blk+t.shield)&&t.tr>t.shieldCost+2){ t.tr-=t.shieldCost; blk=Math.min(CFG.BLOCK_CAP,blk+t.shield); L(F,'info',`${t.name} raises the Shield (-${t.shieldCost} Trion).`); }
+  if(a.kind==='ranged'&&!t.dualWield){ const escs=t.team==='A'?F.escA:F.escB; for(const e of escs){ if(e.n>0&&!e.own.dead&&cheb(e.own.pos,t.pos)<=2){ e.n--; blk+=3; L(F,'info',`${t.name} is behind the Escudo barrier (+3 Block).`); break; } } }
+  if(!t.dualWield){ const phs=(t.team==='A'?F.phA:F.phB)||[]; for(const e of phs){ if(e.n>0&&!e.own.dead&&cheb(e.own.pos,t.pos)<=2){ e.n--; blk+=2; L(F,'info',`${t.name} is covered by Phalanx Core (+2 Block).`); break; } } }
   if(opt.ign) blk=0;
   if(t.ba&&!t.ba2&&t.counter&&t.f&&t.f.T>=5&&r<ev+blk){ t.ba2=true; t.riposte=true; L(F,'block',desc+` — Reprisal: ${t.name} blocks again (Block +${blk}).`); return false; }
   if(!t.ba&&r<ev+blk){ t.ba=true; if(t.counter) t.riposte=true; L(F,'block',desc+` — blocked by ${t.name} (Block +${blk}).`); return false; }
@@ -699,6 +699,11 @@ function initFeat(u,o,cls,T,wn){
   const f={cls,T,abl,subs,pw,wn,n:{},moved:false};
   u.f=f; f.sp2=!!o.sp2; if(cls==='Assassin'&&T>=5&&f.sp2) subs.add('Dummy Beacon');
   const isM=MELEEW.indexOf(pw)>=0,isF=FIREARMS.indexOf(pw)>=0,isS=SHOOTERS.indexOf(pw)>=0;
+  // Dual Wielding: a one-handed weapon/gun in both hands, no Shield. Two attacks a turn, no hit/Lethal penalty;
+  // in exchange only Basic Guard (and other passive Block) applies — active barriers (Escudo, Phalanx Core) don't.
+  if(wn.length>=2&&!subs.has('Shield')&&(WEAPONS[wn[0]]||{}).hands===1&&(WEAPONS[wn[1]]||{}).hands===1){
+    u.dualWield=true; u.attacks=Math.max(u.attacks||1,2);
+  }
   let hit=0,blk=0;
   if(cls==='Attacker'&&isM) hit+=2;
   if(cls==='Attacker'&&T>=4&&isM){hit+=1;blk+=1;}
