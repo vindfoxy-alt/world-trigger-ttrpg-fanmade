@@ -128,6 +128,21 @@ var MAPS={CLS:CLS,ABL:ABL,STT:STT,WPN:WPN,SUB:SUB};
 function num(id){var v=S[id];return v===undefined||v===''||isNaN(+v)?0:+v}
 function paint(){document.querySelectorAll('select').forEach(function(s){var m=MAPS[s.dataset.map],h=m&&m[s.value];if(h){s.style.background=HUE[h][0];s.style.color=HUE[h][1]}else{s.style.background='';s.style.color=''}})}
 function find(a,n,i){for(var k=0;k<a.length;k++)if(a[k][i||0]==n)return a[k]}
+// Only offer sub triggers this build can actually take: Kogetsu/Raygust-exclusive ones need that weapon equipped,
+// Aftokrator/Galopoula-exclusive ones need that class. Anything unrestricted, All-purpose or Prototype stays open
+// to everyone, since neither is tied to a weapon or class slot on this sheet. A currently chosen sub always stays
+// in its own dropdown even if it no longer qualifies, so switching weapons never silently blanks a saved pick.
+function subOK(s){
+ var eff=s[2],hasW=function(n){for(var i=0;i<4;i++)if(S['w'+i]===n)return true;return false};
+ if(/Kogetsu only/.test(eff))return hasW('Kogetsu');
+ if(/Raygust only/.test(eff))return hasW('Raygust');
+ if(/Aftokrator only/.test(eff))return CLS[S.cls]==='magenta';
+ if(/Galopoula only/.test(eff))return CLS[S.cls]==='navy';
+ return true;
+}
+function accessibleSubs(current){
+ return D.sub.filter(function(s){return subOK(s)||s[0]===current}).map(function(x){return x[0]});
+}
 function render(){
  var ab=find(D.abil,S.abl);
  var req='';if(S.abl&&ab){req=num('st_'+ab[1])>=3?'<span class="ok">OK</span>':'<span class="bad">Needs +3 in '+ab[1]+'</span>'}
@@ -165,7 +180,7 @@ function render(){
   wh+='<tr><td><input data-id="cw'+i+'" value="'+esc(S['cw'+i])+'" placeholder="Name"></td><td class="stat"><select data-id="cws'+i+'" data-map=""><option'+(st=='STR'?' selected':'')+'>STR</option><option'+(st=='DEX'?' selected':'')+'>DEX</option></select></td><td class="stat"><b>'+(S['cw'+i]?(a>=0?'+':'')+a:'')+'</b></td><td><input data-id="cwl'+i+'" value="'+esc(S['cwl'+i])+'" placeholder="Lethal"></td><td class="n">Hit bonus <input type="number" data-id="cwh'+i+'" value="'+(S['cwh'+i]||0)+'" style="width:70px"> <input data-id="cwn'+i+'" value="'+esc(S['cwn'+i])+'" placeholder="Notes" style="width:60%;border-radius:6px;text-align:left"></td></tr>'}
  document.getElementById('weap').innerHTML=wh;
  var oh='<tr><th>Trigger</th><th>Cost</th><th>Effect</th></tr>';
- for(var i=0;i<4;i++){var s=find(D.sub,S['o'+i]);oh+='<tr><td>'+sel('o'+i,D.sub.map(function(x){return x[0]}),'SUB')+'</td><td class="stat">'+(s?esc(s[1]):'')+'</td><td class="n">'+(s?esc(s[2]):'')+'</td></tr>'}
+ for(var i=0;i<4;i++){var s=find(D.sub,S['o'+i]);oh+='<tr><td>'+sel('o'+i,accessibleSubs(S['o'+i]),'SUB')+'</td><td class="stat">'+(s?esc(s[1]):'')+'</td><td class="n">'+(s?esc(s[2]):'')+'</td></tr>'}
  oh+='<tr><th colspan="3">Custom triggers (type your own)</th></tr>';
  for(var i=0;i<2;i++)oh+='<tr><td><input data-id="co'+i+'" value="'+esc(S['co'+i])+'" placeholder="Name"></td><td><input data-id="coc'+i+'" value="'+esc(S['coc'+i])+'" placeholder="Cost"></td><td><input data-id="coe'+i+'" value="'+esc(S['coe'+i])+'" placeholder="Effect" style="border-radius:6px;text-align:left"></td></tr>';
  document.getElementById('opt').innerHTML=oh;
