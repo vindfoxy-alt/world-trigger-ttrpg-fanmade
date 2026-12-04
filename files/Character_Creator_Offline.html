@@ -244,23 +244,24 @@ function sheetHTML(){
   ['Body part and Severity tables','24 / 25','','']];
  var refRows=ref.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('');
  return '<!doctype html><html><head><meta charset="utf-8"><title>Character Sheet'+(S.name?' - '+esc(S.name):'')+'</title><style>'+
- 'body{font-family:system-ui,sans-serif;margin:0;padding:24px;color:#0b2338;background:#fff}'+
+ '@page{margin:9mm}'+
+ 'body{font-family:system-ui,sans-serif;margin:0;padding:14px;color:#0b2338;background:#fff}'+
  '.wrap{max-width:820px;margin:0 auto}'+
- '.hero{position:relative;border-radius:12px;overflow:hidden;margin:0 0 16px}'+
- '.hero svg{display:block;width:100%;height:100px}'+
- '.hero .ht{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:14px 20px}'+
- '.hero h1{color:#fff;margin:0;font-size:19px;letter-spacing:.04em}'+
- '.hero .hsub{color:#cfe6f1;margin:4px 0 0;font-size:12px}'+
- 'table{width:100%;border-collapse:collapse;margin-bottom:12px;table-layout:fixed}'+
- '.box{border:1px solid #9fb8c8;padding:6px 8px;vertical-align:top}'+
- '.lbl{font-size:9px;text-transform:uppercase;letter-spacing:.03em;color:#5b7690;display:block;margin-bottom:12px}'+
- '.val{font-size:15px;font-weight:700;min-height:18px}'+
- '.sec th{background:#0b3a63;color:#fff;text-align:left;padding:6px 8px;font-size:12px}'+
- '.note{font-size:11px;color:#5b7690;margin:-4px 0 14px}'+
- '.notesbox{border:1px solid #9fb8c8;min-height:70px;padding:6px 8px;margin-bottom:12px}'+
- '.reftbl{font-size:11px}.reftbl th{background:#eef5fa;text-align:left;padding:4px 6px;border:1px solid #cfe0ea}.reftbl td{padding:4px 6px;border:1px solid #cfe0ea}'+
- '.btnbar{margin:0 0 16px}.btnbar button{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid #0b3a63;background:#12809f;color:#fff;cursor:pointer}'+
- 'footer{font-size:10px;color:#5b7690;margin-top:14px}'+
+ '.hero{position:relative;border-radius:10px;overflow:hidden;margin:0 0 10px}'+
+ '.hero svg{display:block;width:100%;height:68px}'+
+ '.hero .ht{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:8px 16px}'+
+ '.hero h1{color:#fff;margin:0;font-size:16px;letter-spacing:.04em}'+
+ '.hero .hsub{color:#cfe6f1;margin:3px 0 0;font-size:11px}'+
+ 'table{width:100%;border-collapse:collapse;margin-bottom:7px;table-layout:fixed}'+
+ '.box{border:1px solid #9fb8c8;padding:4px 8px;vertical-align:top}'+
+ '.lbl{font-size:9px;text-transform:uppercase;letter-spacing:.03em;color:#5b7690;display:block;margin-bottom:5px}'+
+ '.val{font-size:14px;font-weight:700;min-height:16px}'+
+ '.sec th{background:#0b3a63;color:#fff;text-align:left;padding:4px 8px;font-size:12px}'+
+ '.note{font-size:10px;color:#5b7690;margin:-3px 0 8px}'+
+ '.notesbox{border:1px solid #9fb8c8;min-height:40px;padding:5px 8px;margin-bottom:7px}'+
+ '.reftbl{font-size:10px}.reftbl th{background:#eef5fa;text-align:left;padding:3px 6px;border:1px solid #cfe0ea}.reftbl td{padding:3px 6px;border:1px solid #cfe0ea}'+
+ '.btnbar{margin:0 0 10px}.btnbar button{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid #0b3a63;background:#12809f;color:#fff;cursor:pointer}'+
+ 'footer{font-size:9px;color:#5b7690;margin-top:8px}'+
  '@media print{.btnbar{display:none}body{padding:0}}'+
  '</style></head><body><div class="wrap">'+
  '<div class="btnbar"><button onclick="window.print()">Print / Save as PDF</button></div>'+
