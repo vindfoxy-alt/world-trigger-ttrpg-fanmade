@@ -57,7 +57,7 @@ button.pri,#code{background:linear-gradient(90deg,#0a3f73,#1186b8);color:#fff;bo
 <div class="hero"><svg class="herosvg" viewBox="0 0 980 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hx" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(.8)"><path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97 M0 48 L0 81 L28 97 L56 81 L56 48" fill="none" stroke="#7fd3ea" stroke-opacity=".16" stroke-width="1.2"/></pattern><radialGradient id="gl"><stop offset="0" stop-color="#22c3dc" stop-opacity=".55"/><stop offset="1" stop-color="#22c3dc" stop-opacity="0"/></radialGradient><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06182c"/><stop offset=".55" stop-color="#0b3a63"/><stop offset="1" stop-color="#12809f"/></linearGradient></defs><rect width="980" height="200" fill="url(#bgg)"/><rect width="980" height="200" fill="url(#hx)"/><ellipse cx="800" cy="100" rx="64.6" ry="75" fill="url(#gl)"/><ellipse cx="800" cy="100" rx="45.9" ry="62.5" fill="none" stroke="#5fd4e4" stroke-opacity=".5" stroke-width="2"/><ellipse cx="800" cy="100" rx="39.1" ry="56" fill="none" stroke="#5fd4e4" stroke-opacity=".7" stroke-width="2" stroke-dasharray="9 7"/><ellipse cx="800" cy="100" rx="34" ry="50" fill="#040d17" stroke="#c9f6ff" stroke-width="4"/><g><polygon points="660,44 673.92,52 660,60 646.08,52" fill="#bff4ff"/><polygon points="646.08,52 660,60 660,76 646.08,68" fill="#6aa9b8"/><polygon points="673.92,52 660,60 660,76 673.92,68" fill="#8ec3d0"/></g><g><polygon points="930,38 940.44,44 930,50 919.56,44" fill="#f6a03a"/><polygon points="919.56,44 930,50 930,62 919.56,56" fill="#b2661a"/><polygon points="940.44,44 930,50 930,62 940.44,56" fill="#d4842a"/></g><g><polygon points="700,140 708.7,145 700,150 691.3,145" fill="#27c4dc"/><polygon points="691.3,145 700,150 700,160 691.3,155" fill="#17808f"/><polygon points="708.7,145 700,150 700,160 708.7,155" fill="#1da0b3"/></g><g><polygon points="905,136 917.18,143 905,150 892.82,143" fill="#7fb8ff"/><polygon points="892.82,143 905,150 905,164 892.82,157" fill="#3b6fb8"/><polygon points="917.18,143 905,150 905,164 917.18,157" fill="#5b93e0"/></g><g><polygon points="575,111 582.83,115.5 575,120 567.17,115.5" fill="#f6a03a"/><polygon points="567.17,115.5 575,120 575,129 567.17,124.5" fill="#b2661a"/><polygon points="582.83,115.5 575,120 575,129 582.83,124.5" fill="#d4842a"/></g><g fill="#040d17" transform="translate(800,0)"><circle cx="0" cy="104" r="6"/><path d="M-8 112 L8 112 L10 136 L-10 136Z"/></g><rect x="806" y="112" width="4" height="24" fill="#c9f6ff" transform="rotate(35 806 112)"/></svg><div class="ht"><h1>WORLD TRIGGER <b>CHARACTER SHEET</b></h1>
 <div class="sub">Works offline. Pick from the coloured cells; everything else is worked out for you. Your sheet is saved in this browser automatically. Draft rules, not yet playtested.</div></div></div>
 <div class="sub" style="margin:0 0 6px"><b>Page numbers (p.) are for the Player's Handbook.</b> A full list is at the bottom of this page. <span style="opacity:.7">Version 20 Nov 2026 (art)</span></div>
-<div class="bar"><select id="samp"><option value="">Load a sample character...</option><option>Attacker</option><option>Gunner</option><option>Shooter</option><option>Sniper</option><option>Trapper</option><option>Assassin</option><option>Tactician</option><option>Counterstriker</option><option>Ranbanein</option><option>Hyuse</option><option>Enedora</option><option>Hyrein</option><option>Viza</option><option>Gatlin</option><option>Wen S&#333;</option><option>Ratarikov</option><option>Reghindetz</option><option>Koskero</option></select><button id="clear">Clear everything</button><button id="code" class="pri">Copy character code</button><button id="prt">Print / Save as PDF</button><button id="dl">Download character file</button><button id="ld">Load character file</button><input type="file" id="ldf" accept=".json,application/json" style="display:none"></div>
+<div class="bar"><select id="samp"><option value="">Load a sample character...</option><option>Attacker</option><option>Gunner</option><option>Shooter</option><option>Sniper</option><option>Trapper</option><option>Assassin</option><option>Tactician</option><option>Counterstriker</option><option>Ranbanein</option><option>Hyuse</option><option>Enedora</option><option>Hyrein</option><option>Viza</option><option>Gatlin</option><option>Wen S&#333;</option><option>Ratarikov</option><option>Reghindetz</option><option>Koskero</option></select><button id="clear">Clear everything</button><button id="code" class="pri">Copy character code</button><button id="prt">Print / Save as PDF</button><button id="sheet" class="pri">Export Appendix C character sheet</button><button id="dl">Download character file</button><button id="ld">Load character file</button><input type="file" id="ldf" accept=".json,application/json" style="display:none"></div>
 <div id="codebox" style="display:none;margin-top:8px"><div class="sub" style="margin:0 0 4px">Paste this line into Border Table Online (Sheets tab, Import from character code) or the Fight Simulator (Bring your own agent). If copying did not work, select and copy it here:</div><input id="codeout" readonly style="width:100%;font-family:monospace" onclick="this.select()"></div>
 
 <div id="clsart"></div>
@@ -218,6 +218,69 @@ var _r0=render;render=function(){_r0.apply(this,arguments);clsArt();secTint();li
 render();
 </script><style>a.mm{position:fixed;left:12px;bottom:12px;z-index:9999;background:linear-gradient(135deg,#0b3a63,#12809f);color:#fff;text-decoration:none;font:700 13px system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid rgba(160,230,245,.6);box-shadow:0 4px 14px rgba(0,30,60,.4)}a.mm:hover{filter:brightness(1.15)}@media print{a.mm{display:none}}</style><a class="mm" href="https://vindfoxy-alt.github.io/world-trigger-ttrpg-fanmade/" title="Back to the main menu">&#8592; Main menu</a><script>(function(){
 document.getElementById('prt').onclick=function(){window.print()};
+// Appendix C character sheet export: a filled-in copy of the Handbook's blank Appendix C sheet (p. 34),
+// built from the current build, opened in a new tab ready to print or save as PDF.
+var HEROSVG='<svg class="herosvg" viewBox="0 0 980 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hx" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(.8)"><path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97 M0 48 L0 81 L28 97 L56 81 L56 48" fill="none" stroke="#7fd3ea" stroke-opacity=".16" stroke-width="1.2"/></pattern><radialGradient id="gl"><stop offset="0" stop-color="#22c3dc" stop-opacity=".55"/><stop offset="1" stop-color="#22c3dc" stop-opacity="0"/></radialGradient><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06182c"/><stop offset=".55" stop-color="#0b3a63"/><stop offset="1" stop-color="#12809f"/></linearGradient></defs><rect width="980" height="200" fill="url(#bgg)"/><rect width="980" height="200" fill="url(#hx)"/><ellipse cx="800" cy="100" rx="64.6" ry="75" fill="url(#gl)"/><ellipse cx="800" cy="100" rx="45.9" ry="62.5" fill="none" stroke="#5fd4e4" stroke-opacity=".5" stroke-width="2"/><ellipse cx="800" cy="100" rx="39.1" ry="56" fill="none" stroke="#5fd4e4" stroke-opacity=".7" stroke-width="2" stroke-dasharray="9 7"/><ellipse cx="800" cy="100" rx="34" ry="50" fill="#040d17" stroke="#c9f6ff" stroke-width="4"/><g><polygon points="660,44 673.92,52 660,60 646.08,52" fill="#bff4ff"/><polygon points="646.08,52 660,60 660,76 646.08,68" fill="#6aa9b8"/><polygon points="673.92,52 660,60 660,76 673.92,68" fill="#8ec3d0"/></g><g><polygon points="930,38 940.44,44 930,50 919.56,44" fill="#f6a03a"/><polygon points="919.56,44 930,50 930,62 919.56,56" fill="#b2661a"/><polygon points="940.44,44 930,50 930,62 940.44,56" fill="#d4842a"/></g><g><polygon points="700,140 708.7,145 700,150 691.3,145" fill="#27c4dc"/><polygon points="691.3,145 700,150 700,160 691.3,155" fill="#17808f"/><polygon points="708.7,145 700,150 700,160 708.7,155" fill="#1da0b3"/></g><g><polygon points="905,136 917.18,143 905,150 892.82,143" fill="#7fb8ff"/><polygon points="892.82,143 905,150 905,164 892.82,157" fill="#3b6fb8"/><polygon points="917.18,143 905,150 905,164 917.18,157" fill="#5b93e0"/></g><g><polygon points="575,111 582.83,115.5 575,120 567.17,115.5" fill="#f6a03a"/><polygon points="567.17,115.5 575,120 575,129 567.17,124.5" fill="#b2661a"/><polygon points="582.83,115.5 575,120 575,129 582.83,124.5" fill="#d4842a"/></g><g fill="#040d17" transform="translate(800,0)"><circle cx="0" cy="104" r="6"/><path d="M-8 112 L8 112 L10 136 L-10 136Z"/></g><rect x="806" y="112" width="4" height="24" fill="#c9f6ff" transform="rotate(35 806 112)"/></svg>';
+function sheetHTML(){
+ var t=S.tier?+S.tier:0,tb=t?D.tier[t-1][2]:null;
+ var cl=find(D.classes,S.cls),ct=cl?cl[1]:0;
+ var has=function(v){return v&&v!=='None'};
+ var wc=0;for(var i=0;i<4;i++)if(has(S['w'+i]))wc++;for(var i=0;i<2;i++)if(has(S['cw'+i]))wc++;
+ var oc=0;for(var i=0;i<4;i++)if(has(S['o'+i]))oc++;for(var i=0;i<2;i++)if(has(S['co'+i]))oc++;
+ var gear=2*Math.max(0,wc-1)+oc;
+ var mx=40+5*num('st_TRION')+2*num('st_STA')+ct*(t?t-1:0)-gear;
+ var dex=num('st_DEX'),evade=10+dex+(tb||0),init=(dex>=0?'+':'-')+Math.abs(dex);
+ var clsLabel=S.cls?(TRIG[S.cls]?S.cls+' — '+TRIG[S.cls]:S.cls):'';
+ function box(lbl,val,pct){return '<td class="box" style="width:'+(pct||25)+'%"><span class="lbl">'+lbl+'</span><div class="val">'+esc(val)+'</div></td>'}
+ var statRow=['STR','DEX','STA','CHA','INT','TRION'].map(function(s){return box(s+' (p. 5)',S['st_'+s],16.6)}).join('');
+ var slotLbl=['1','2','3 (Level 4)','4 (Level 8)'];
+ var trigRows=slotLbl.map(function(l,i){return '<tr><td class="box">'+l+'. '+esc(S['w'+i])+'</td><td class="box">'+l+'. '+esc(S['o'+i])+'</td></tr>'}).join('');
+ var wparts=[['Head','wd5'],['Chest','wd4'],['R arm','wd2'],['L arm','wd3'],['R leg','wd0'],['L leg','wd1']];
+ var wRow=wparts.map(function(p){return '<td class="box" style="width:16.6%"><span class="lbl">'+p[0]+'</span><div class="val">'+esc(S[p[1]]||'')+'</div></td>'}).join('');
+ var ref=[['Making a character','5','Trion, bailing out, Nearly Dead','26 / 26'],
+  ['Your class and its Level features','9','Healing and timing words','27 / 27'],
+  ['Triggers and Shield','18 / 21','Teamwork and Level ups','28 / 30'],
+  ['Attack, Evade, Block','23 / 24','Quick Reference and Glossary','34 / 35'],
+  ['Body part and Severity tables','24 / 25','','']];
+ var refRows=ref.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('');
+ return '<!doctype html><html><head><meta charset="utf-8"><title>Character Sheet'+(S.name?' - '+esc(S.name):'')+'</title><style>'+
+ 'body{font-family:system-ui,sans-serif;margin:0;padding:24px;color:#0b2338;background:#fff}'+
+ '.wrap{max-width:820px;margin:0 auto}'+
+ '.hero{position:relative;border-radius:12px;overflow:hidden;margin:0 0 16px}'+
+ '.hero svg{display:block;width:100%;height:100px}'+
+ '.hero .ht{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:14px 20px}'+
+ '.hero h1{color:#fff;margin:0;font-size:19px;letter-spacing:.04em}'+
+ '.hero .hsub{color:#cfe6f1;margin:4px 0 0;font-size:12px}'+
+ 'table{width:100%;border-collapse:collapse;margin-bottom:12px;table-layout:fixed}'+
+ '.box{border:1px solid #9fb8c8;padding:6px 8px;vertical-align:top}'+
+ '.lbl{font-size:9px;text-transform:uppercase;letter-spacing:.03em;color:#5b7690;display:block;margin-bottom:12px}'+
+ '.val{font-size:15px;font-weight:700;min-height:18px}'+
+ '.sec th{background:#0b3a63;color:#fff;text-align:left;padding:6px 8px;font-size:12px}'+
+ '.note{font-size:11px;color:#5b7690;margin:-4px 0 14px}'+
+ '.notesbox{border:1px solid #9fb8c8;min-height:70px;padding:6px 8px;margin-bottom:12px}'+
+ '.reftbl{font-size:11px}.reftbl th{background:#eef5fa;text-align:left;padding:4px 6px;border:1px solid #cfe0ea}.reftbl td{padding:4px 6px;border:1px solid #cfe0ea}'+
+ '.btnbar{margin:0 0 16px}.btnbar button{font:600 13px system-ui,sans-serif;padding:8px 14px;border-radius:8px;border:1px solid #0b3a63;background:#12809f;color:#fff;cursor:pointer}'+
+ 'footer{font-size:10px;color:#5b7690;margin-top:14px}'+
+ '@media print{.btnbar{display:none}body{padding:0}}'+
+ '</style></head><body><div class="wrap">'+
+ '<div class="btnbar"><button onclick="window.print()">Print / Save as PDF</button></div>'+
+ '<div class="hero">'+HEROSVG+'<div class="ht"><h1>WORLD TRIGGER <b>CHARACTER SHEET</b></h1><div class="hsub">Appendix C (Handbook p. 34), filled in from the Character Creator.</div></div></div>'+
+ '<table><tr>'+box('Name',S.name,34)+box('Class (Handbook p. 9)',clsLabel,28)+box('Level (p. 30)',S.tier,19)+box('Level bonus',tb==null?'':tb,19)+'</tr>'+
+ '<tr>'+box('Special ability (p. 6)',S.abl,25)+box('Trion (max) (p. 26)',mx,25)+box('Evade (p. 23)',evade,25)+box('Initiative (p. 23)','1d20 '+init,25)+'</tr></table>'+
+ '<table><tr>'+statRow+'</tr></table>'+
+ '<table class="sec"><tr><th>Main triggers (Handbook p. 18)</th><th>Sub triggers (p. 19, Shield p. 21)</th></tr>'+trigRows+'</table>'+
+ '<table><tr>'+wRow+'</tr></table>'+
+ '<div class="note">Tally wounds on each part. Limits come from Max Trion: each limb 10%, head 20%, chest 30%. A limb is also destroyed by severity 7. Which part is hit: p. 24. How bad: p. 25.</div>'+
+ '<span class="lbl" style="margin-bottom:4px">Class features and notes (your class: p. 9)</span><div class="notesbox"></div>'+
+ '<table class="reftbl"><tr><th>Look it up in the Handbook</th><th>Page</th><th>Look it up in the Handbook</th><th>Page</th></tr>'+refRows+'</table>'+
+ '<footer>Unofficial fan game. World Trigger belongs to Daisuke Ashihara.</footer>'+
+ '</div></body></html>';
+}
+document.getElementById('sheet').onclick=function(){
+ var w=window.open('','_blank');
+ if(!w){alert('Your browser blocked the new tab. Allow pop-ups for this page and try again.');return}
+ w.document.open();w.document.write(sheetHTML());w.document.close();
+};
 document.getElementById('dl').onclick=function(){var n='character';try{var o=JSON.parse(localStorage.getItem('wt')||'{}');n=(o.name||o.n||'character')+''}catch(e){}
  var d=localStorage.getItem('wt')||'{}';var b=new Blob([d],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='WT_'+n.replace(/[^\w\-]+/g,'_')+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
 document.getElementById('ld').onclick=function(){document.getElementById('ldf').click()};
