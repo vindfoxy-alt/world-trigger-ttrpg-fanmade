@@ -220,7 +220,6 @@ render();
 document.getElementById('prt').onclick=function(){window.print()};
 // Appendix C character sheet export: a filled-in copy of the Handbook's blank Appendix C sheet (p. 34),
 // built from the current build, opened in a new tab ready to print or save as PDF.
-var HEROSVG='<svg class="herosvg" viewBox="0 0 980 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="hx" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(.8)"><path d="M28 0 L56 16 L56 48 L28 64 L0 48 L0 16 Z M28 64 L28 97 M0 48 L0 81 L28 97 L56 81 L56 48" fill="none" stroke="#7fd3ea" stroke-opacity=".16" stroke-width="1.2"/></pattern><radialGradient id="gl"><stop offset="0" stop-color="#22c3dc" stop-opacity=".55"/><stop offset="1" stop-color="#22c3dc" stop-opacity="0"/></radialGradient><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06182c"/><stop offset=".55" stop-color="#0b3a63"/><stop offset="1" stop-color="#12809f"/></linearGradient></defs><rect width="980" height="200" fill="url(#bgg)"/><rect width="980" height="200" fill="url(#hx)"/><ellipse cx="800" cy="100" rx="64.6" ry="75" fill="url(#gl)"/><ellipse cx="800" cy="100" rx="45.9" ry="62.5" fill="none" stroke="#5fd4e4" stroke-opacity=".5" stroke-width="2"/><ellipse cx="800" cy="100" rx="39.1" ry="56" fill="none" stroke="#5fd4e4" stroke-opacity=".7" stroke-width="2" stroke-dasharray="9 7"/><ellipse cx="800" cy="100" rx="34" ry="50" fill="#040d17" stroke="#c9f6ff" stroke-width="4"/><g><polygon points="660,44 673.92,52 660,60 646.08,52" fill="#bff4ff"/><polygon points="646.08,52 660,60 660,76 646.08,68" fill="#6aa9b8"/><polygon points="673.92,52 660,60 660,76 673.92,68" fill="#8ec3d0"/></g><g><polygon points="930,38 940.44,44 930,50 919.56,44" fill="#f6a03a"/><polygon points="919.56,44 930,50 930,62 919.56,56" fill="#b2661a"/><polygon points="940.44,44 930,50 930,62 940.44,56" fill="#d4842a"/></g><g><polygon points="700,140 708.7,145 700,150 691.3,145" fill="#27c4dc"/><polygon points="691.3,145 700,150 700,160 691.3,155" fill="#17808f"/><polygon points="708.7,145 700,150 700,160 708.7,155" fill="#1da0b3"/></g><g><polygon points="905,136 917.18,143 905,150 892.82,143" fill="#7fb8ff"/><polygon points="892.82,143 905,150 905,164 892.82,157" fill="#3b6fb8"/><polygon points="917.18,143 905,150 905,164 917.18,157" fill="#5b93e0"/></g><g><polygon points="575,111 582.83,115.5 575,120 567.17,115.5" fill="#f6a03a"/><polygon points="567.17,115.5 575,120 575,129 567.17,124.5" fill="#b2661a"/><polygon points="582.83,115.5 575,120 575,129 582.83,124.5" fill="#d4842a"/></g><g fill="#040d17" transform="translate(800,0)"><circle cx="0" cy="104" r="6"/><path d="M-8 112 L8 112 L10 136 L-10 136Z"/></g><rect x="806" y="112" width="4" height="24" fill="#c9f6ff" transform="rotate(35 806 112)"/></svg>';
 function sheetHTML(){
  var t=S.tier?+S.tier:0,tb=t?D.tier[t-1][2]:null;
  var cl=find(D.classes,S.cls),ct=cl?cl[1]:0;
@@ -247,11 +246,9 @@ function sheetHTML(){
  '@page{margin:9mm}'+
  'body{font-family:system-ui,sans-serif;margin:0;padding:14px;color:#0b2338;background:#fff}'+
  '.wrap{max-width:820px;margin:0 auto}'+
- '.hero{position:relative;border-radius:10px;overflow:hidden;margin:0 0 10px}'+
- '.hero svg{display:block;width:100%;height:68px}'+
- '.hero .ht{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:8px 16px}'+
- '.hero h1{color:#fff;margin:0;font-size:16px;letter-spacing:.04em}'+
- '.hero .hsub{color:#cfe6f1;margin:3px 0 0;font-size:11px}'+
+ '.pgtitle{margin:0 0 10px}'+
+ '.pgtitle h1{margin:0;font-size:18px;color:#0b3a63;letter-spacing:.02em}'+
+ '.pgtitle .hsub{margin:2px 0 0;font-size:11px;color:#5b7690}'+
  'table{width:100%;border-collapse:collapse;margin-bottom:7px;table-layout:fixed}'+
  '.box{border:1px solid #9fb8c8;padding:4px 8px;vertical-align:top}'+
  '.lbl{font-size:9px;text-transform:uppercase;letter-spacing:.03em;color:#5b7690;display:block;margin-bottom:5px}'+
@@ -265,7 +262,7 @@ function sheetHTML(){
  '@media print{.btnbar{display:none}body{padding:0}}'+
  '</style></head><body><div class="wrap">'+
  '<div class="btnbar"><button onclick="window.print()">Print / Save as PDF</button></div>'+
- '<div class="hero">'+HEROSVG+'<div class="ht"><h1>WORLD TRIGGER <b>CHARACTER SHEET</b></h1><div class="hsub">Appendix C (Handbook p. 34), filled in from the Character Creator.</div></div></div>'+
+ '<div class="pgtitle"><h1>World Trigger Character Sheet</h1><div class="hsub">Appendix C (Handbook p. 34), filled in from the Character Creator.</div></div>'+
  '<table><tr>'+box('Name',S.name,34)+box('Class (Handbook p. 9)',clsLabel,28)+box('Level (p. 30)',S.tier,19)+box('Level bonus',tb==null?'':tb,19)+'</tr>'+
  '<tr>'+box('Special ability (p. 6)',S.abl,25)+box('Trion (max) (p. 26)',mx,25)+box('Evade (p. 23)',evade,25)+box('Initiative (p. 23)','1d20 '+init,25)+'</tr></table>'+
  '<table><tr>'+statRow+'</tr></table>'+
