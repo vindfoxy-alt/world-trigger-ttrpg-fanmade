@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>World Trigger Character Creator</title>
 <style>
-:root{--bg:#0A1622;--sf:#112334;--ink:#E6F1F6;--mut:#9DB3C2;--line:#24405A;--head:#173149;--in:#3A3210;--acc:#5FD4E4;--c1:#0a3f73;--c2:#1186b8}
+:root{--bg:#0A1622;--sf:#112334;--ink:#E6F1F6;--mut:#9DB3C2;--line:#24405A;--head:#173149;--in:#3A3210;--acc:#5FD4E4;--c1:#0a3f73;--c2:#1186b8;--tint:#22b8cf}
 :root[data-theme="light"]{--bg:#F3F7FA;--sf:#fff;--ink:#0E2A47;--mut:#53697C;--line:#D3DEE6;--head:#DCE9F0;--in:#FFF4C2;--acc:#0F8FA3}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,Arial,sans-serif;padding:16px}
@@ -10,7 +10,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",sy
 h1{font-size:22px;margin:0 0 4px}
 .sub{color:var(--mut);font-size:13px;margin-bottom:14px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-button{font:600 13px inherit;font-family:inherit;border:1.5px solid var(--acc);background:transparent;color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+button{font:600 13px inherit;font-family:inherit;border:1.5px solid var(--tint);background:transparent;color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer;transition:border-color .3s}
 button:hover{background:var(--head)}
 .sec{background:var(--head);font-weight:700;padding:8px 10px;margin-top:16px;border-radius:6px 6px 0 0}
 table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--line)}
@@ -18,7 +18,7 @@ td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertic
 th{background:var(--head);font-size:13px}
 td.l{font-weight:600;width:170px}
 td.n,.nt{color:var(--mut);font-size:12.5px}
-td.v{font-weight:700;color:var(--acc);width:150px;text-align:center}
+td.v{font-weight:700;color:var(--tint);width:150px;text-align:center;transition:color .3s}
 td.big{font-size:22px}
 input,select{font:inherit;color:inherit;width:100%;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--in);text-align:center;min-width:0}
 input[type=number]{border-radius:6px}
@@ -26,7 +26,7 @@ select{appearance:auto;font-weight:700}
 .tbl{overflow-x:auto}
 .ok{color:#1E7A3C;font-weight:700}.bad{color:#C0392B;font-weight:700}
 .stat{text-align:center}.stat select{min-width:84px}
-.pgl{color:inherit;text-decoration:underline dotted}.pgl:hover{color:var(--acc)}
+.pgl{color:inherit;text-decoration:underline dotted}.pgl:hover{color:var(--tint)}
 .pgh{font-weight:400;font-size:11px;opacity:.75;white-space:nowrap}
 footer{margin-top:18px;color:var(--mut);font-size:12px}
 .sec{font-family:Georgia,serif;letter-spacing:.02em}
@@ -37,7 +37,7 @@ footer{margin-top:18px;color:var(--mut);font-size:12px}
 .clscard.on{border-left-color:var(--s);background:linear-gradient(120deg,color-mix(in srgb,var(--s) 22%,var(--sf)),var(--sf));box-shadow:0 0 0 1px var(--s)}
 .clscard.on b{color:color-mix(in srgb,var(--s) 65%,var(--ink))}
 @media (max-width:640px){td.l{width:110px}.hero .ht{padding:16px}.hero h1{font-size:20px}}
-body{background:var(--bg);background-image:radial-gradient(1200px 500px at 50% -120px,rgba(34,184,207,.16),transparent 70%)}
+body{background:var(--bg);background-image:radial-gradient(1200px 500px at 50% -120px,color-mix(in srgb,var(--tint) 16%,transparent),transparent 70%);transition:background-image .3s}
 .hero{position:relative;border-radius:16px;overflow:hidden;margin:0 0 14px;min-height:150px;box-shadow:0 8px 26px rgba(6,40,70,.35);border:1px solid rgba(95,212,228,.35)}
 .hero .herosvg{position:absolute;inset:0;width:100%;height:100%}
 .hero .ht{position:relative;padding:22px 24px;max-width:600px}
@@ -145,7 +145,10 @@ var HUE={red:['#F4A8A8','#8B2222'],orange:['#F9CC9E','#8A4A0E'],purple:['#CDB8EA
 // (their --c/--b/--d vars shift to the chosen class/subclass color). Dark-to-bright pair per HUE color name.
 var THEME={red:['#7A1E1E','#E2585B'],orange:['#7A4A12','#F2A544'],purple:['#3D2366','#A77FE0'],blue:['#123A6E','#4FA3F2'],green:['#154D23','#4FC26A'],gray:['#34383F','#9AA1AC'],teal:['#0E4A42','#3FD6BE'],yellow:['#5C4A08','#F2D34A'],magenta:['#5C1C3E','#E35CA0'],navy:['#15204A','#6E86E0']};
 function applyTheme(){var h=CLS[S.cls],t=(h&&THEME[h])||['#0a3f73','#1186b8'];
- document.documentElement.style.setProperty('--c1',t[0]);document.documentElement.style.setProperty('--c2',t[1]);}
+ var s=document.documentElement.style;s.setProperty('--c1',t[0]);s.setProperty('--c2',t[1]);
+ // --tint is the same bright class color, reused for the calculated-number color, link hovers, button
+ // outlines and the page's ambient background glow, so the whole page reads as one consistent theme.
+ s.setProperty('--tint',t[1]);}
 function inv(g){var m={};for(var h in g)g[h].forEach(function(n){m[n]=h});return m}
 var CLS=inv({red:['Attacker'],orange:['Gunner'],purple:['Shooter'],blue:['Sniper'],green:['Trapper'],gray:['Assassin'],teal:['Tactician'],yellow:['Counterstriker'],magenta:['Ranbanein','Hyuse','Enedora','Hyrein','Viza'],navy:['Gatlin','Wen Sō','Ratarikov','Reghindetz','Koskero']});
 // Card grid for class selection, styled after the colored subclass cards in the user's Bleach/Seraph creators:
@@ -354,7 +357,7 @@ function run(){var q=this.value.trim().toLowerCase(),o=document.getElementById('
  o.innerHTML='';rs.slice(0,8).forEach(function(r){var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line)';var t=document.createElement('div');t.style.flex='1';t.innerHTML='<b>'+esc(r[1])+'</b> <span style="font-size:12px;color:var(--mut)">'+(r[0]=='w'?'weapon':'sub trigger')+'</span><br><span style="font-size:13px">'+esc(r[2])+'</span>';var b=document.createElement('button');b.textContent='Add';b.onclick=function(){var k=slot(r[0],4);if(!k){b.textContent='Slots full';return}S[k]=r[1];save();render();b.textContent='Added'};row.appendChild(t);row.appendChild(b);o.appendChild(row)});
  if(!rs.length)o.textContent='Nothing found.';}
 var r2=render;render=function(){r2.apply(this,arguments);try{box()}catch(e){}};render();
-})()</script><style>#dmbtn{position:fixed;right:12px;top:12px;z-index:99999;font:700 12px system-ui,sans-serif;padding:6px 11px;border-radius:999px;border:1px solid var(--acc);background:var(--sf);color:var(--ink);cursor:pointer;opacity:.9}@media print{#dmbtn{display:none!important}}</style><script>(function(){
+})()</script><style>#dmbtn{position:fixed;right:12px;top:12px;z-index:99999;font:700 12px system-ui,sans-serif;padding:6px 11px;border-radius:999px;border:1px solid var(--tint);background:var(--sf);color:var(--ink);cursor:pointer;opacity:.9}@media print{#dmbtn{display:none!important}}</style><script>(function(){
 // The page is dark by default now (matching the other TTRPG projects' creators); this toggle switches to
 // a real light theme via the data-theme attribute and its CSS variables, not a CSS filter hack.
 var k='wt_theme';function ap(light){document.documentElement.setAttribute('data-theme',light?'light':'dark');var b=document.getElementById('dmbtn');if(b)b.textContent=light?'Dark mode':'Light mode'}
