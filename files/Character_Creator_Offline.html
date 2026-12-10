@@ -29,6 +29,13 @@ select{appearance:auto;font-weight:700}
 .pgl{color:inherit;text-decoration:underline dotted}.pgl:hover{color:var(--acc)}
 .pgh{font-weight:400;font-size:11px;opacity:.75;white-space:nowrap}
 footer{margin-top:18px;color:var(--mut);font-size:12px}
+.sec{font-family:Georgia,serif;letter-spacing:.02em}
+.clsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:4px 0 2px}
+.clscard{--s:var(--acc);border:1px solid var(--line);border-left:6px solid #8893a0;border-radius:10px;padding:8px 10px;cursor:pointer;background:var(--sf);transition:border-color .15s,background .15s}
+.clscard:hover{border-left-color:var(--s)}
+.clscard b{display:block;font-family:Georgia,serif;font-size:14.5px;color:var(--ink)}
+.clscard.on{border-left-color:var(--s);background:linear-gradient(120deg,color-mix(in srgb,var(--s) 22%,var(--sf)),var(--sf));box-shadow:0 0 0 1px var(--s)}
+.clscard.on b{color:color-mix(in srgb,var(--s) 65%,var(--ink))}
 @media (max-width:640px){td.l{width:110px}.hero .ht{padding:16px}.hero h1{font-size:20px}}
 body{background:var(--bg);background-image:radial-gradient(1200px 500px at 50% -120px,rgba(34,184,207,.16),transparent 70%)}
 .hero{position:relative;border-radius:16px;overflow:hidden;margin:0 0 14px;min-height:150px;box-shadow:0 8px 26px rgba(6,40,70,.35);border:1px solid rgba(95,212,228,.35)}
@@ -112,6 +119,13 @@ var D={"tier": [[1, "C", 0], [2, "C", 0], [3, "C", 1], [4, "B", 1], [5, "B", 2],
 var HUE={red:['#F4A8A8','#8B2222'],orange:['#F9CC9E','#8A4A0E'],purple:['#CDB8EA','#4B2B7F'],blue:['#A8CCF2','#1D4F86'],green:['#98DC98','#1E6B1E'],gray:['#C8C8C8','#444'],teal:['#7FD9B8','#0E6B4E'],yellow:['#F7E38E','#7A6208'],magenta:['#F4A6C6','#8A2255'],navy:['#AEB9E8','#28357A']};
 function inv(g){var m={};for(var h in g)g[h].forEach(function(n){m[n]=h});return m}
 var CLS=inv({red:['Attacker'],orange:['Gunner'],purple:['Shooter'],blue:['Sniper'],green:['Trapper'],gray:['Assassin'],teal:['Tactician'],yellow:['Counterstriker'],magenta:['Ranbanein','Hyuse','Enedora','Hyrein','Viza'],navy:['Gatlin','Wen Sō','Ratarikov','Reghindetz','Koskero']});
+// Card grid for class selection, styled after the colored subclass cards in the user's Bleach/Seraph creators:
+// one clickable card per class, tinted by its CLS color (reusing the app's own HUE palette), lit up (.on) when
+// it's the chosen class, grey otherwise.
+function clsCards(current){
+ return '<div class="clsgrid">'+D.classes.map(function(c){var n=c[0],h=HUE[CLS[n]],col=h?h[1]:'#8893a0';
+  return '<div class="clscard'+(n===current?' on':'')+'" style="--s:'+col+'" data-cls="'+esc(n)+'"><b>'+esc(TRIG[n]?n+' ('+TRIG[n]+')':n)+'</b></div>'}).join('')+'</div>';
+}
 var ABL=inv({purple: ["Emotional Sense", "Foresight", "Perfect Parallel Processing"], "red": ["Super Strength", "Iron Grip", "Wall Breaker"], "orange": ["Quick Reflexes", "Sharp Eye", "Light Feet"], "green": ["Tireless Body", "Hard to Break", "Pain Tolerance"], "magenta": ["Rallying Voice", "Commanding Presence", "Silver Tongue"], "blue": ["Analytical Mind", "Weak Point", "Trap Sense"]});
 var STT=inv({gray:['-1','0'],teal:['1','2'],green:['3','4'],blue:['5','6']});
 var WPN=inv({red:['Kogetsu','Scorpion','Raygust'],orange:['Handgun','Assault Rifle','Shotgun','Grenade Launcher','Minigun'],blue:['Ibis','Lightning','Egret'],purple:['Asteroid','Meteora','Hound','Viper'],green:['Lead Bullet'],magenta:['Chelidon','Lampyris','Vorvoros','Alektor','Organon'],navy:['Basilissa','Servitra','Despinis','Thugater','Nikokyra']});
@@ -148,7 +162,7 @@ function render(){
  var req='';if(S.abl&&ab){req=num('st_'+ab[1])>=3?'<span class="ok">OK</span>':'<span class="bad">Needs +3 in '+ab[1]+'</span>'}
  document.getElementById('top').innerHTML=
  '<tr><td class="l">Name</td><td><input data-id="name" value="'+esc(S.name)+'" placeholder="Your agent"></td><td class="n"></td></tr>'+
- '<tr><td class="l">Class <span class="pgh">(<a class="pgl" href="https://vindfoxy-alt.github.io/world-trigger-ttrpg-fanmade/files/Players_Handbook.pdf#page=9" target="_blank" rel="noopener">Handbook p. 9</a>)</span></td><td>'+selCls('cls',D.classes.map(function(c){return c[0]}),'CLS')+'</td><td class="n"></td></tr>'+
+ '<tr><td class="l">Class <span class="pgh">(<a class="pgl" href="https://vindfoxy-alt.github.io/world-trigger-ttrpg-fanmade/files/Players_Handbook.pdf#page=9" target="_blank" rel="noopener">Handbook p. 9</a>)</span></td><td colspan="2">'+clsCards(S.cls)+'</td></tr>'+
  '<tr><td class="l">Level (1 to 10) <span class="pgh">(<a class="pgl" href="https://vindfoxy-alt.github.io/world-trigger-ttrpg-fanmade/files/Players_Handbook.pdf#page=30" target="_blank" rel="noopener">Handbook p. 30</a>)</span></td><td>'+sel('tier',[1,2,3,4,5,6,7,8,9,10].map(String),'')+'</td><td class="n"></td></tr>'+
  '<tr><td class="l">Special ability <span class="pgh">(<a class="pgl" href="https://vindfoxy-alt.github.io/world-trigger-ttrpg-fanmade/files/Players_Handbook.pdf#page=6" target="_blank" rel="noopener">Handbook p. 6</a>)</span></td><td>'+sel('abl',D.abil.map(function(a){return a[0]}),'ABL')+'</td><td>'+req+'</td></tr>';
  var sh='<tr><th>Stat</th><th>Score</th><th>What it does</th></tr>',tot=0;
@@ -194,6 +208,7 @@ function render(){
  document.getElementById('fight').innerHTML=fh;paint();
 }
 document.addEventListener('change',function(e){var id=e.target.dataset&&e.target.dataset.id;if(!id)return;S[id]=e.target.value;save();render()});
+document.addEventListener('click',function(e){var card=e.target.closest&&e.target.closest('.clscard');if(!card)return;S.cls=card.dataset.cls;save();render()});
 document.addEventListener('input',function(e){var t=e.target;if(t.tagName=='INPUT'&&t.dataset.id&&t.type!='number'){S[t.dataset.id]=t.value;save()}});
 document.getElementById('clear').onclick=function(){if(Object.keys(S).length&&!window.__c){window.__c=1;this.textContent='Click again to clear';var b=this;setTimeout(function(){window.__c=0;b.textContent='Clear everything'},3000);return}S={};save();window.__c=0;this.textContent='Clear everything';render()};
 var _sb=document.getElementById('sample');if(_sb)_sb.onclick=function(){S={name:'Kenji Arashi',cls:'Aftokrator',tier:'1',abl:'Super Strength',st_STR:'3',st_DEX:'1',st_STA:'2',st_TRION:'1',st_INT:'0',st_CHA:'-1',w0:'Lampyris Shard Guns',w1:'Scorpion'};save();render()};
