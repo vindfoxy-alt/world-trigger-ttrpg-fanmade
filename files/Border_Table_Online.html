@@ -451,6 +451,15 @@ function renderMap(){
     else art.innerHTML=artSvg(m)}
   var gl=$('.gridl');if(gl)gl.style.display=m.grid===false?'none':'';
   $('#zlbl').textContent=Math.round(z*100)+'%';
+  ensureMapAsset();
+}
+var ASKED={};
+function ensureMapAsset(){
+  if(NET.host)return;
+  var m=S.map;
+  if(m.bg!=='image'||!m.imgId||S.assets[m.imgId])return;
+  var now=Date.now();if(now-(ASKED[m.imgId]||0)<4000)return;ASKED[m.imgId]=now;
+  if(NET.hostConn&&NET.hostConn.open){try{NET.hostConn.send({t:'needAsset',id:m.imgId})}catch(e){}}
 }
 function okJpeg(d){return typeof d==='string'&&d.length<260000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d)}
 function initials(n){var p=String(n||'?').trim().split(/\s+/);return ((p[0]||'?')[0]+(p[1]?p[1][0]:'')).toUpperCase()}
@@ -905,6 +914,12 @@ function bind(){
 
 /* ---------- Online without accounts: the Operator's browser holds the table, everyone else connects to it (WebRTC via PeerJS) ---------- */
 var NET={host:false,code:'',conns:{},hostConn:null,pres:{},myId:null,pid:null,name:'',peer:null,reg:{},entered:false,handlers:{},presT:null,saveT:null,creds:null,stop:false,rt:null};
+var ARECV={}; /* reassembly buffers for chunked asset transfers, keyed by path */
+var ACHUNK=16000; /* a single WebRTC data-channel message this big is unreliable in some browsers; keep asset sends well under it */
+function sendAssetChunked(sendFn,path,dataStr){
+  dataStr=String(dataStr||'');var n=Math.max(1,Math.ceil(dataStr.length/ACHUNK));
+  for(var i=0;i<n;i++){try{sendFn({t:'achunk',path:path,i:i,n:n,c:dataStr.slice(i*ACHUNK,(i+1)*ACHUNK)})}catch(e){}}
+}
 S.local=false;
 var local=DB=localDb();
 bind();bindDrop();bindMaps();updateOpTab();renderMap();renderTurnLbl();renderAs();renderSheetList();renderTableForm();renderLib();
@@ -920,7 +935,7 @@ function sha(str){
 }
 function broadcast(msg,except){Object.keys(NET.conns).forEach(function(id){var c=NET.conns[id];if(c&&c.open&&id!==except){try{c.send(msg)}catch(e){}}})}
 function snapshot(){var d=local.dump(),o={};Object.keys(d).forEach(function(k){if(k.indexOf('encounters/')!==0&&k.indexOf('assets/')!==0&&k.indexOf('maps/')!==0)o[k]=d[k]});return o}
-function sendAssets(conn){var d=local.dump(),gm=d['game/map'],cur=gm&&gm.bg==='image'&&gm.imgId?'assets/'+gm.imgId:'';Object.keys(d).forEach(function(k){if(k===cur){try{conn.send({t:'w',k:'set',path:k,data:d[k]})}catch(e){}}})}
+function sendAssets(conn){var d=local.dump(),gm=d['game/map'],cur=gm&&gm.bg==='image'&&gm.imgId?'assets/'+gm.imgId:'';Object.keys(d).forEach(function(k){if(k===cur&&d[k]&&typeof d[k].data==='string')sendAssetChunked(function(msg){conn.send(msg)},k,d[k].data)})}
 function scheduleSave(){clearTimeout(NET.saveT);NET.saveT=setTimeout(function(){try{localStorage.setItem('bt_room_'+NET.code,JSON.stringify({data:local.dump(),reg:NET.reg,t:Date.now()}))}catch(e){}},800)}
 function peerList(){return Object.keys(NET.pres).map(function(id){return {id:id,pres:NET.pres[id]}})}
 function applyPeers(list){S.peers=list.map(function(x){return {peer:x.id,isMe:x.id===NET.myId,sameTab:x.id===NET.myId,presence:x.pres||{}}});renderPeers()}
@@ -998,6 +1013,10 @@ function onConn(conn){
       if(m.topic!=='move')return;
       broadcast({t:'ev',topic:'move',data:m.data,from:conn.peer},conn.peer);fire('move',m.data,conn.peer)
     }else if(m.t==='pres'){mergePres(conn.peer,m.patch);pushPeers()}
+    else if(m.t==='needAsset'){
+      var aid=String(m.id||''),a=local.peek('assets/'+aid);
+      if(a&&typeof a.data==='string')sendAssetChunked(function(msg){conn.send(msg)},'assets/'+aid,a.data);
+    }
   });
   conn.on('close',function(){delete NET.conns[conn.peer];delete NET.pres[conn.peer];pushPeers();setTimeout(renderPlayers,0)});
   conn.on('error',function(){})
@@ -1009,7 +1028,14 @@ function hostStart(code,name,game){
   NET.game=game||'';
   var saved=null;try{saved=JSON.parse(localStorage.getItem('bt_room_'+code)||'null')}catch(e){}
   if(saved){local.load(saved.data||{});NET.reg=saved.reg||{}}
-  local.hook(function(op){if(op.path.indexOf('encounters/')!==0&&op.path.indexOf('maps/')!==0)broadcast({t:'w',k:op.k,path:op.path,data:op.data});scheduleSave()});
+  local.hook(function(op){
+    if(op.path.indexOf('encounters/')!==0&&op.path.indexOf('maps/')!==0){
+      if(op.k==='set'&&op.path.indexOf('assets/')===0&&op.data&&typeof op.data.data==='string')
+        sendAssetChunked(function(msg){broadcast(msg)},op.path,op.data.data);
+      else broadcast({t:'w',k:op.k,path:op.path,data:op.data});
+    }
+    scheduleSave();
+  });
   var peer=NET.peer=new Peer('wtbt-'+code.toLowerCase(),{debug:0});
   peer.on('open',function(){NET.pres.host={nick:name,col:colorFor('operator')};enter(true)});
   peer.on('error',function(e){
@@ -1033,6 +1059,12 @@ function cdata(m){
   else if(m.t==='peers')applyPeers(m.list||[]);
   else if(m.t==='ev')fire(m.topic,m.data,m.from);
   else if(m.t==='deny')toast('Only the Operator or the sheet owner can change that.')
+  else if(m.t==='achunk'){
+    var b=ARECV[m.path]||(ARECV[m.path]={n:m.n,parts:new Array(m.n)});
+    b.parts[m.i]=m.c;
+    var done=true;for(var ci=0;ci<b.n;ci++)if(b.parts[ci]===undefined){done=false;break}
+    if(done){delete ARECV[m.path];local.apply({k:'set',path:m.path,data:{data:b.parts.join('')}})}
+  }
 }
 function connect(){
   var conn=NET.peer.connect('wtbt-'+NET.code.toLowerCase(),{serialization:'json',reliable:true});
