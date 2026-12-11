@@ -42,7 +42,7 @@ header h1 span{color:var(--acc)}
 .gridl{position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;pointer-events:none}
 .tk{position:absolute;touch-action:none;cursor:grab;user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tk.drag{cursor:grabbing;z-index:5}
-.face{background-size:cover;background-position:center;width:86%;aspect-ratio:1;border-radius:50%;border:3px solid var(--tc);background:color-mix(in srgb,var(--tc) 22%,var(--panel));display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.face{width:86%;aspect-ratio:1;border-radius:50%;border:3px solid var(--tc);background-color:color-mix(in srgb,var(--tc) 22%,var(--panel));background-size:cover;background-position:center;background-repeat:no-repeat;display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .tk.sel .face{outline:3px solid var(--fg);outline-offset:2px}
 .tk.act .face{box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 50%,transparent),0 0 16px var(--tc)}
 .tk.out{opacity:.38;filter:grayscale(1)}
@@ -206,6 +206,7 @@ body.online #nick,body.online label:has(#nick){display:none}
       <div class="row"><button id="mapimp">Import map picture…</button></div>
       <p class="hint" style="margin:4px 0 0">Any image works. Set Columns to how many grid squares your picture is wide. You can also drag a picture onto the map.</p>
       <div class="row"><label class="hint">Columns <input id="cols" type="number" class="num" min="8" max="40"></label><label class="hint">Rows <input id="rows" type="number" class="num" min="6" max="40"></label></div>
+      <div class="row"><label class="hint"><input type="checkbox" id="gridlines" checked> Show grid lines</label></div>
       <div class="lbl" style="margin-top:12px">Tokens</div>
       <div class="row"><input id="tname" placeholder="Name" style="flex:1"><select id="tteam"><option value="A">Team A</option><option value="B">Team B</option><option value="N">Enemy</option></select></div>
       <div class="row"><label class="hint">Max Trion <input id="tmax" type="number" class="num" value="40"></label><button id="addtok" class="pri">Add token</button></div>
@@ -448,6 +449,7 @@ function renderMap(){
   if(map._k!==key){map._k=key;var art=$('#art');
     if(m.bg==='image'){art.textContent='';if(asset&&okJpeg(asset.data)){var im=new Image();im.alt='';im.src=asset.data;im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none';art.appendChild(im)}}
     else art.innerHTML=artSvg(m)}
+  var gl=$('.gridl');if(gl)gl.style.display=m.grid===false?'none':'';
   $('#zlbl').textContent=Math.round(z*100)+'%';
 }
 function okJpeg(d){return typeof d==='string'&&d.length<260000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d)}
@@ -726,7 +728,7 @@ function assetUsed(id){if(!id)return false;if(S.map.imgId===id&&S.map.bg==='imag
 function dropAssetIfUnused(id){if(id&&!assetUsed(id))W('assets/'+id,function(){return DB.doc('assets/'+id).delete()})}
 function mapThumb(cb){var m=S.map,a=m.bg==='image'?S.assets[m.imgId]:null;
   if(a&&okJpeg(a.data)){var i=new Image();i.onload=function(){var w=240,h=Math.max(100,Math.min(240,Math.round(240*(m.aspect||.62))));cb(toJpeg(i,w,h,.7,false))};i.onerror=function(){cb('')};i.src=a.data}else cb('')}
-function curMapData(){return {bg:S.map.bg,seed:S.map.seed,cols:S.map.cols,rows:S.map.rows,imgId:S.map.bg==='image'?S.map.imgId:'',aspect:S.map.aspect||0}}
+function curMapData(){return {bg:S.map.bg,seed:S.map.seed,cols:S.map.cols,rows:S.map.rows,grid:S.map.grid!==false,imgId:S.map.bg==='image'?S.map.imgId:'',aspect:S.map.aspect||0}}
 function saveMapLib(){
   var name=$('#mlname').value.trim();if(!name){toast('Give the map a name first');return}
   if(S.map.bg==='image'&&!S.assets[S.map.imgId]){toast('The picture is still loading, try again');return}
@@ -740,7 +742,7 @@ function newFolder(){
 function loadMapLib(id){var m=S.maps[id];if(!m||!m.map)return;var old=S.map.imgId,mm=m.map;
   if(mm.bg==='image'){var a=S.assets[mm.imgId];if(!a||!okJpeg(a.data)){toast('That map picture is missing');return}
     W('assets/'+mm.imgId,function(){return DB.doc('assets/'+mm.imgId).set({data:a.data})})}
-  setMap({bg:mm.bg,seed:mm.seed,cols:mm.cols,rows:mm.rows,imgId:mm.imgId||'',aspect:mm.aspect||0});
+  setMap({bg:mm.bg,seed:mm.seed,cols:mm.cols,rows:mm.rows,grid:mm.grid!==false,imgId:mm.imgId||'',aspect:mm.aspect||0});
   if(old&&old!==mm.imgId)dropAssetIfUnused(old);toast('Loaded '+m.name)}
 function renderMaps(){
   var grid=$('#mlgrid');if(!grid)return;grid.textContent='';var act=$('#mlact');act.textContent='';
@@ -836,6 +838,7 @@ function renderTableForm(){
   var a=document.activeElement;
   if(!(a&&(a.id==='cols'||a.id==='rows'))){$('#cols').value=S.map.cols;$('#rows').value=S.map.rows}
   $('#mapbg').value=S.map.bg;
+  $('#gridlines').checked=S.map.grid!==false;
 }
 function addToken(name,team,max,x,y){var id=uid();var o={name:name,team:team,x:x,y:y,size:1,cur:max,max:max,out:false};W('tokens/'+id,function(){return DB.doc('tokens/'+id).set(o)});return id}
 
@@ -878,6 +881,7 @@ function bind(){
   $('#zin').addEventListener('click',function(){S.fit=false;S.zoom=Math.min(2,+(S.zoom+.15).toFixed(2));renderMap()});
   $('#zout').addEventListener('click',function(){S.fit=false;S.zoom=Math.max(.4,+(S.zoom-.15).toFixed(2));renderMap()});
   $('#mapbg').addEventListener('change',function(){var v=$('#mapbg').value;if(v==='image'&&!S.map.imgId){toast('Import a map picture first');$('#mapbg').value=S.map.bg;return}setMap({bg:v})});
+  $('#gridlines').addEventListener('change',function(){setMap({grid:$('#gridlines').checked})});
   $('#remap').addEventListener('click',function(){setMap({seed:Math.floor(Math.random()*1e6)})});
   ['cols','rows'].forEach(function(k){$('#'+k).addEventListener('input',function(){var v=Math.round(+$('#'+k).value),lo=k==='cols'?8:6,hi=40;if(!(v>=lo&&v<=hi))return;debounce('mp'+k,500,function(){var p={};p[k]=v;if(k==='cols'&&S.map.bg==='image'&&S.map.aspect){p.rows=Math.max(6,Math.min(40,Math.round(v*S.map.aspect)));$('#rows').value=p.rows}setMap(p)})})});
   $('#addtok').addEventListener('click',function(){var n=$('#tname').value.trim()||'Token';var id=addToken(n.slice(0,24),$('#tteam').value,Math.max(1,+$('#tmax').value||40),1,1);$('#tname').value='';S.sel=id});
